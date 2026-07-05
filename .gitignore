@@ -1,0 +1,50 @@
+# ---- Build output ----------------------------------------------------------
+# CMake build tree (also holds FetchContent'd JUCE/zlib/libmysofa sources,
+# generated headers, and the built .vst3 artefacts).
+build/
+build-*/
+out/
+cmake-build-*/
+
+# CMake bits that may appear outside build/
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+*.cmake.stamp
+
+# ---- Compiled / binary artefacts ------------------------------------------
+*.vst3
+*.dll
+*.exe
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.o
+*.a
+
+# ---- HRTF data (large / licensed — keep out of the repo) -------------------
+# Generated binaries and downloaded SOFA sets. Ship these separately.
+*.hrir
+*.sofa
+
+# ---- IDE / editor ----------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+
+# ---- Python (tools/) -------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- OS cruft --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
