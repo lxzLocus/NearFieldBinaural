@@ -62,6 +62,7 @@ private:
     BinauralEngine engine;
 
     juce::AudioBuffer<float> monoBuffer;
+    juce::SmoothedValue<float> inGainSm;   // per-sample Input Gain glide
     juce::String hrtfName { "Synthetic (spherical head)" };
     juce::File   loadedFile;
     double currentSampleRate = 48000.0;

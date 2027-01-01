@@ -82,6 +82,8 @@ void NearFieldBinauralProcessor::prepareToPlay (double sampleRate, int samplesPe
     currentSampleRate = sampleRate;
     engine.prepare (sampleRate, samplesPerBlock);
     monoBuffer.setSize (1, samplesPerBlock, false, false, true);
+    inGainSm.reset (sampleRate, 0.02);
+    inGainSm.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (pIn->load()));
 
     // HRIRs are stored at their native rate and resampled per-direction by the
     // engine, so we don't rebuild loaded sets on a sample-rate change. Only make
@@ -108,18 +110,20 @@ void NearFieldBinauralProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     // Downmix input to mono, apply input gain.
     monoBuffer.setSize (1, numSamples, false, false, true);
     float* mono = monoBuffer.getWritePointer (0);
-    const float inGain = juce::Decibels::decibelsToGain (pIn->load());
+    inGainSm.setTargetValue (juce::Decibels::decibelsToGain (pIn->load()));
 
     if (numIn >= 2)
     {
         const float* l = buffer.getReadPointer (0);
         const float* r = buffer.getReadPointer (1);
-        for (int i = 0; i < numSamples; ++i) mono[i] = 0.5f * (l[i] + r[i]) * inGain;
+        for (int i = 0; i < numSamples; ++i)
+            mono[i] = 0.5f * (l[i] + r[i]) * inGainSm.getNextValue();
     }
     else if (numIn == 1)
     {
         const float* l = buffer.getReadPointer (0);
-        for (int i = 0; i < numSamples; ++i) mono[i] = l[i] * inGain;
+        for (int i = 0; i < numSamples; ++i)
+            mono[i] = l[i] * inGainSm.getNextValue();
     }
     else
     {
